@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мої проблеми (Адмін)</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="/">Головна</a></li>
+            <li><a href="/new_problems">Нові проблеми</a></li>
+            <li><a href="/admin_problems">Мої проблеми</a></li>
+            <li><a href="/all_problems_admin">Всі проблеми</a></li>
+            <li><a href="/logout">Вийти</a></li>
+        </ul>
+    </nav>
+    <div class="container">
+        <h1>Мої незакриті запити</h1>
+        {% for i in problems %}
+        <div class="problem">
+            <h4>{{ i.title }}</h4>
+            <p>{{ i.description }}</p>
+            <small>{{ i.date_created.strftime('%d.%m.%Y %H:%M') }}</small>
+            <p class="{% if i.status == 'В обробці' %}status-processing{% elif i.status == 'У роботі' %}status-in-work{% elif i.status == 'Є відповідь' %}status-answered{% elif i.status == 'Завершено' %}status-completed{% endif %}">Статус: {{ i.status }}</p>
+            <div class="admin-actions">
+                <form action="/add_answer" method="get" style="display: inline;">
+                    <input type="hidden" name="problem_id" value="{{ i.id }}">
+                    <button type="submit">Додати відповідь</button>
+                </form>
+                <form action="/service_complete" method="get" style="display: inline;">
+                    <input type="hidden" name="problem_id" value="{{ i.id }}">
+                    <button type="submit">Закрити проблему</button>
+                </form>
+                <form action="/delete_problem" method="post" style="display: inline;" onsubmit="return confirm('Ви впевнені, що хочете видалити цю заявку?')">
+                    <input type="hidden" name="problem_id" value="{{ i.id }}">
+                    <button type="submit" style="background-color: #e74c3c;">Видалити</button>
+                </form>
+            </div>
+        </div>
+        {% endfor %}
+        {% if not problems %}
+        <p>У вас немає активних заявок.</p>
+        {% endif %}
+    </div>
+</body>
+</html>

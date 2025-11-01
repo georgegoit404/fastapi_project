@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Перегляд проблеми</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="/">Головна</a></li>
+            <li><a href="/new_problems">Нові проблеми</a></li>
+            <li><a href="/logout">Вийти</a></li>
+        </ul>
+    </nav>
+    <div class="container">
+        <h1>{{ problem.title }}</h1>
+        <div class="problem">
+            <p>{{ problem.description }}</p>
+            {% if problem.image_url %}
+                <img src="/static/{{ problem.image_url }}" alt="Зображення проблеми" style="height: 500px;">
+            {% endif %}
+            <br><small>{{ problem.date_created.strftime('%d.%m.%Y %H:%M') }}</small>
+            <p class="{% if problem.status == 'В обробці' %}status-processing{% elif problem.status == 'У роботі' %}status-in-work{% elif problem.status == 'Є відповідь' %}status-answered{% elif problem.status == 'Завершено' %}status-completed{% endif %}">Статус: {{ problem.status }}</p>
+        </div>
+        {% if message %}
+        <div class="message">{{ message }}</div>
+        {% endif %}
+        <form method="post">
+            <input type="hidden" name="id" value="{{ problem.id }}">
+            <button type="submit">Взяти в роботу</button>
+        </form>
+    </div>
+</body>
+</html>

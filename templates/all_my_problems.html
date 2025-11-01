@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мої заявки</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="/">Головна</a></li>
+            <li><a href="/add_problem">Створити заявку</a></li>
+            <li><a href="/my_all_problems">Мої заявки</a></li>
+            <li><a href="/logout">Вийти</a></li>
+        </ul>
+    </nav>
+    <div class="container">
+        <h1>Мої заявки</h1>
+        {% for i in problems %}
+        <div class="problem">
+            <h3>{{ i.title }}</h3>
+            <p>{{ i.description }}</p>
+            <small>{{ i.date_created.strftime('%d.%m.%Y %H:%M') }}</small>
+            <p class="{% if i.status == 'В обробці' %}status-processing{% elif i.status == 'У роботі' %}status-in-work{% elif i.status == 'Є відповідь' %}status-answered{% elif i.status == 'Завершено' %}status-completed{% endif %}">Статус: {{ i.status }}</p>
+            {% if i.status == 'Завершено' %}
+            <p><a href="/service_record?id={{ i.id }}">Талон обслуговування</a></p>
+            {% elif i.status == 'Є відповідь' %}
+            <p><a href="/check_message?id={{ i.id }}">Перевірити повідомлення</a></p>
+            {% endif %}
+        </div>
+        {% endfor %}
+        {% if not problems %}
+        <p>У вас поки що немає заявок.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
